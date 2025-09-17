@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<!-- saved from url=(0078)https://search-redirect.com/newtab/0be853bf-f68f-4bc3-a66a-6f14c8227036/chrome -->
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1, minimal-ui">
+        <link rel="prefetch" as="font" href="https://fonts.googleapis.com/css?family=Roboto:100,100i,300,300i,400,400i,500,500i,700,700i,900,900i&amp;display=swap&amp;subset=latin-ext">
+        <link rel="prefetch" as="font" href="https://fonts.googleapis.com/css?family=Raleway:100,200,300,400,400i,500,500i,600,600i,700,800,900&amp;display=swap&amp;subset=latin-ext">
+        <link href="./chrome_files/css2" rel="stylesheet">
+        <link href="./chrome_files/icon" rel="stylesheet">
+        <link href="./chrome_files/css2(1)" rel="stylesheet">
+        <link rel="stylesheet" href="./chrome_files/all.min.css">
+        <link rel="stylesheet" href="./chrome_files/fontawesome.min.css">
+        <link rel="stylesheet" href="./chrome_files/brands.min.css">
+        <link rel="stylesheet" type="text/css" href="./chrome_files/style.css">
+        <style>
+        .settings-icon {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            cursor:pointer;
+            color: #999;
+        }
+        .settings-menu {
+            display: none;
+            position: fixed;
+            right: 20px;
+            bottom: 50px;
+            background: #fff;
+            border: 1px solid #dcdcdc;
+            box-shadow: 0 4px 6px rgba(0,0,0,.08), 0 2px 8px rgba(0,0,0,.08);
+            border-radius: 5px;
+            z-index: 1000;
+            color: #3c3c3c;
+        }
+        .settings-menu ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+        .settings-menu li {
+            padding: 10px 20px;
+            cursor: pointer;
+        }
+        .settings-menu li:hover {
+            background-color: #f0f0f0;
+        }
+    </style>
+    </head>
+    <body class="dark-mode">
+        <div class="container">
+            <div id="app">
+                <section class="view-wrapper">
+                    <div>
+                        <div class="img-container">
+                            <div style="background-image: url(&quot;https://content.search-redirect.com/ntp_8.svg&quot;); background-size: contain;"></div>
+                        </div>
+                        <div>
+                            <form method="get" class="search-bar" id="searchform">
+                                <div id="autosuggest" class="search-bar__autosuggest search-bar__container">
+                                    <div>
+                                        <input id="search-suggest" name="q" type="text" class="search-bar__search" placeholder="Search the web" autofocus="autofocus" tabindex="0" autocomplete="off">                                        
+                                    </div>
+                                </div>
+                                <button type="submit" disabled="disabled" class="search-bar__submit">
+                                    <i class="fa-solid fa-magnifying-glass"></i>
+                                </button>
+                                <div class="search-bar__extra">Results by Yahoo</div>
+                            </form>
+                        </div>
+                    </div>
+                    <section id="shortcuts" style="margin: 25px auto; max-width: 640px;
+                    ">
+                    <div class="shortcut-grid"> <div class="shortcut-item shortcut-item-darkmode"> <div class="shortcut-item-add" onclick="toggleModal(&#39;shortcut-modal&#39;, -1)"> <i class="fa-solid fa-plus shortcut-icon" style="font-size: 30px;"></i> <span class="shortcut-title">Add shortcut</span> </div></div></div></section>
+                    <div id="shortcut-modal" class="shortcut-modal">
+                        <form id="shortcut-add" class="shortcut-modal-container">
+                            <h3 class="shortcut-modal-heading">Add shortcut</h3>
+                                <label for="shortcut_name">Name</label>
+                                <input type="text" name="shortcut_name" id="shortcut_name">
+                                <label for="shortcut_url">URL</label>
+                                <input type="url" name="shortcut_url" id="shortcut_url" placeholder="https://" required="">
+                                <div class="shortcut_add_controls">
+                                    <input type="button" id="shortcut_add_cancel" name="shorcut_add_cancel" value="Cancel" onclick="toggleModal(&#39;shortcut-modal&#39;)">
+                                    <input type="submit" id="shortcut_add_submit" name="shorcut_add_submit" value="Done">
+                                </div>
+                        </form>
+                    </div>
+                </section>
+            </div>
+        </div>
+        <div class="settings-icon" onclick="toggleSettingsMenu()">
+            <i class="fa-solid fa-cog"></i>
+        </div>
+        <div class="settings-menu" id="settingsMenu">
+            <ul>
+                <li onclick="resetSettings()">Remove New Tab</li>
+            </ul>
+        </div>
+        <script>
+            document.querySelector(".img-container div").style.backgroundImage = 'url("https://content.search-redirect.com/ntp_' + (new Date().getMonth() + 1) +'.svg")';
+            document.querySelector(".img-container div").style.backgroundSize = 'contain';
+            function bindEvent(){
+                document.querySelectorAll(".shortcut-menu-toggle").forEach(element => {
+                    element.onclick = function(event){
+                        var openShortcutMenus = document.querySelectorAll(".shortcut-menu.show");
+                        if(openShortcutMenus){
+                            openShortcutMenus.forEach(openMenu =>{
+                                    openMenu.classList.remove("show");
+                            });
+                        }
+                        document.getElementById(element.dataset.target).classList.add("show");
+                        event.stopPropagation();
+                    };
+                });
+
+                document.addEventListener('click', event => {
+                    var openShortcutMenu = document.querySelectorAll(".shortcut-menu.show");
+                    if(openShortcutMenu){
+                        openShortcutMenu.forEach(element =>{
+                            if (! element.contains(event.target) ) {
+                                element.classList.remove("show");
+                            }
+                        });
+                    }
+                });
+            }
+            
+            function toggleModal( modalID , index ) {
+                var the_modal = document.getElementById(modalID);
+                the_modal.classList.toggle("show");
+                the_modal.querySelector("form").reset();
+                if(index >= 0){
+                    var scs = JSON.parse(shortcuts);
+                    if(scs.length >= index){
+                        var item = scs[index];
+                        the_modal.querySelector("form").shortcut_name.value = item.name;
+                        the_modal.querySelector("form").shortcut_url.value = item.url;
+                    }
+                }
+                currentIndex = index;
+            }
+            
+            function addShortcuts(shorcuts){
+                var html = '';
+                var template = '<div id="shortcut-{INDEX}" class="shortcut-item"> <a class="" href="{URL}"> <img class="shortcut-icon" src="{ICONURL}" width="80" height="80" alt="YouTube"> <span class="shortcut-title">{NAME}</span> </a> <button class="shortcut-menu-toggle" data-target="shortcut-{INDEX}-menu"><img src="https://content.search-redirect.com/menu.svg" height="28"></button> <div id="shortcut-{INDEX}-menu" class="shortcut-menu" data-target="shortcut-{INDEX}"> <button class="shortcut-control shortcut-edit" onclick="toggleModal(\'shortcut-modal\', {INDEX})">Edit shortcut</button> <button class="shortcut-control shortcut-remove" onclick="removeShortcut({INDEX})">Remove</button> </div> </div>';
+                
+                for(var i=0;i < shorcuts.length;i++ ){
+                    var url = shorcuts[i].url;
+                    if(!url.startsWith('http')) url = 'https://' + url;
+                    var iconURL = "https://s2.googleusercontent.com/s2/favicons?sz=32&domain_url={URL}".replace("{URL}", url );
+                        
+                    html +=  template.replaceAll('{URL}', url).replaceAll('{NAME}', shorcuts[i].name).replaceAll('{INDEX}', i).replaceAll('{ICONURL}', iconURL);    
+                }
+                html +=' <div class="shortcut-item"> <div class="shortcut-item-add" onclick="toggleModal(\'shortcut-modal\', -1)"> <i class="fa-solid fa-plus shortcut-icon" style="font-size: 30px;"></i> <span class="shortcut-title">Add shortcut</span> </div></div>';
+                var divEle = document.createElement('div');
+                divEle.setAttribute("class","shortcut-grid");
+                divEle.innerHTML = html;
+
+                document.querySelectorAll('.shortcut-item').forEach( n => n.remove() ); 
+                document.getElementById('shortcuts').append(divEle);
+                localStorage.setItem(iconStorageID,JSON.stringify(shorcuts));
+                shortcuts = localStorage.getItem(iconStorageID);
+                bindEvent();
+            }
+            
+            function removeShortcut(index){
+                var scs = JSON.parse(localStorage.getItem(iconStorageID));
+                scs.splice(index, 1);
+                addShortcuts(scs);
+            }
+                    
+            let searchform = document.getElementById('searchform');
+            searchform.addEventListener('keyup', (e) => {
+                e.preventDefault();
+                if(e.keyCode == 13){
+                    let q = document.getElementById('search-suggest');
+                    if (q.value.trim() == "") {
+                        alert("No search query found");
+                        return;
+                    }
+
+
+                    if((!!document.querySelector('#suggestion-list') && document.querySelector('#suggestion-list').style.display == 'none') 
+                        || document.querySelectorAll('#suggestion-list > div.active').length == 0){
+                            window.top.location.href = 'https://search-redirect.com/search/0be853bf-f68f-4bc3-a66a-6f14c8227036/chrome?referrer=newtab&q=' + encodeURIComponent(q.value.trim()); 
+                    }
+                    
+                }
+            });
+            searchform.addEventListener('submit', (e) => {
+                e.preventDefault();
+                let q = document.getElementById('search-suggest');
+                if (q.value.trim() == "") {
+                    alert("No search query found");
+                    return;
+                }
+                window.top.location.href = 'https://search-redirect.com/search/0be853bf-f68f-4bc3-a66a-6f14c8227036/chrome?referrer=newtab&q=' + encodeURIComponent(q.value.trim());
+            });
+            searchform.addEventListener('click', function () {
+                document.getElementById('search-suggest').focus();
+            });
+
+            var country = 'in';
+            const iconStorageID = 'wcnt-shortcuts-' + country;
+            var shortcuts = localStorage.getItem(iconStorageID);
+            var currentIndex = -1;
+           
+           if(!shortcuts){
+                var json = [{name:'Yahoo', url: "https://www.yahoo.com"}];
+                localStorage.setItem(iconStorageID,JSON.stringify(json));
+                shortcuts = localStorage.getItem(iconStorageID);
+            }
+            addShortcuts(JSON.parse(shortcuts));
+
+            document.getElementById('shortcut-add').onsubmit = function(e){
+                e.preventDefault();
+                if(currentIndex  <= 0){
+                    var name = e.target.elements.shortcut_name.value;
+                    var url = e.target.elements.shortcut_url.value;
+                    var scs = JSON.parse(localStorage.getItem(iconStorageID));
+                    scs.push({name, url});
+                    addShortcuts(scs);
+                    toggleModal('shortcut-modal');
+                }else{
+                    var scs = JSON.parse(localStorage.getItem(iconStorageID));
+                    scs[currentIndex].name =  e.target.elements.shortcut_name.value;
+                    scs[currentIndex].url =  e.target.elements.shortcut_url.value;
+                    addShortcuts(scs);
+                    toggleModal('shortcut-modal');
+                }
+            }
+
+            const input = document.getElementById('search-suggest');
+            let suggestionList;
+
+            input.addEventListener('input', function () {
+                const searchText = input.value;
+                createSuggestionList(); 
+                suggestionList.innerHTML = '';
+
+                if (searchText.length === 0) {
+                    suggestionList.style.display = 'none';
+                    return;
+                }
+                const searchQuery = encodeURIComponent(searchText);
+                const url = `https://www.google.com/complete/search?client=firefox&q=${searchQuery}&callback=processSuggestions`;
+
+                const script = document.createElement('script');
+                script.src = url;
+                script.setAttribute("referrerpolicy","no-referrer");
+                document.body.appendChild(script);
+
+                window.processSuggestions = function (data) {
+                    const suggestions = data[1];
+
+                    if (suggestions.length > 0) {
+                        suggestions.forEach((suggestion, index) => {
+                            const suggestionItem = document.createElement('div');
+                            suggestionItem.style.display = 'flex';
+                            suggestionItem.style.alignItems = 'center';
+                            suggestionItem.style.padding = '5px';
+                            suggestionItem.style.cursor = 'pointer';
+
+                        const trendingIcon = document.createElement('div');
+                            trendingIcon.style.width = '15px';
+                            trendingIcon.style.height = '15px';
+                            trendingIcon.style.opacity = '0.6';
+                            trendingIcon.style.background = 'url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAACxMAAAsTAQCanBgAAAIlSURBVFhHvVe5SgVBEHyKeCHyEARFA49EzERNDTwRFFEQzETMNDEwlpeLCh6BCi/zA7wCQVAwMjAw8EgMxEAQDRTB+6iCDZZmendgZt9ABXN1Vff29MymUsm2UpjvBZaAK+AdWAHyk6LNg+FGYArYBV6APwM6fQqgN13AInAJ/CikYSELPgWsWhDKKFxgD6PlpfG7msIcNcYoNZDdRzKcCzfe0D8BviLcI2+fF/dhpBZgZq8Bw0AamLCIyo4vAdJOGQbuDAJ+xdgz+iVJiMgo3mcxfivmenwLqIHBV4MA1gPObYg5Hl2vjV6asn8uYBkR86wb3loLLDHzpQDmA/OCrRz4DK3hifHSWFQOFe/HBUO4cPH0WLdirNSq1yDmZJYzEmeArDXsdwSwqkPVWLwPMJF4o/F2C7dCdFhaZegpyPnSocdHwji/20BIwbQS+u2IiFmHfVIxThEMexp4MKzh/dBkzaIsrML4oyKA4aaIA2V+2ZWc+7ciyKNuuifsq3QV0A8DNg8Lk5BZV3IWjRvF+++YqHBfkauAeYXkGONDQNQDZNSVXCunTLjmwDizn30Zfj5CrAqLJrIAE6eK9xmxSYqgoHZX72cUclY5lmHZ2jCwHqDVlbwOBvhCkWHlSWDdTrSx3PJ9ZjpSm4kyB8aZuSbye4xX5ELAtSJgLBfk5PgwCNjDmLc/lzhHSBb+BLz36+M2+Zznrcc/WVY4Pji6fRqPs/UPEMcwcfJsVLgAAAAASUVORK5CYII=','png") center/contain no-repeat';
+                            trendingIcon.style.backgroundSize = "contain";
+                            trendingIcon.style.marginRight = '5px';
+
+                            suggestionItem.appendChild(trendingIcon);
+
+                            // Append the suggestion text
+                            const suggestionText = document.createElement('div');
+                            suggestionText.textContent = suggestion;
+                            suggestionItem.appendChild(suggestionText);
+
+                            suggestionItem.addEventListener('mouseenter', () => {
+                                setActiveSuggestion(index);
+                                suggestionItem.style.backgroundColor = '#f0f0f0'; 
+                            });
+
+                            suggestionItem.addEventListener('mouseleave', () => {
+                                if (index !== getActiveSuggestionIndex()) {
+                                    suggestionItem.style.backgroundColor = 'white'; 
+                                }
+                            });
+
+                            suggestionItem.addEventListener('mousedown', () => {
+                                window.top.location.href = 'https://search-redirect.com/search/0be853bf-f68f-4bc3-a66a-6f14c8227036/chrome?referrer=newtab&q=' + encodeURIComponent(suggestion);
+                                event.preventDefault(); 
+                            });
+
+                            suggestionList.appendChild(suggestionItem);
+                        });
+
+                        const inputRect = input.getBoundingClientRect();
+                        suggestionList.style.display = 'block';
+                        suggestionList.style.position = 'absolute';
+                        suggestionList.style.top = (inputRect.bottom + window.scrollY) + 'px';
+                        suggestionList.style.left = inputRect.left + 'px';
+                        suggestionList.style.width = input.offsetWidth + 'px';
+                    } else {
+                        suggestionList.style.display = 'none';
+                    }
+                }; 
+                
+            });
+
+            input.addEventListener('blur', function () {
+                if (suggestionList) {
+                    suggestionList.style.display = 'none';
+                }
+            });
+
+            input.addEventListener('keydown', function (event) {
+                const activeIndex = getActiveSuggestionIndex();
+                switch (event.key) {
+                    case 'ArrowUp':
+                    event.preventDefault();
+                    var index = setActiveSuggestion(activeIndex - 1);
+                    input.value = getSuggestionElement(index).textContent;
+                    break;
+                case 'ArrowDown':
+                    event.preventDefault();
+                    var index = setActiveSuggestion(activeIndex + 1);
+                    input.value = getSuggestionElement(index).textContent;
+                    break;
+                case 'Enter':
+                    event.preventDefault();
+                    const activeSuggestion = getSuggestionElement(activeIndex);
+                    if (activeSuggestion) {
+                        if(!!activeSuggestion.getAttribute("afflink")){
+                            fetch(`https://${location.host.replace('www','')}/api/LogDynamicLoggly?action=ntab-aff-enter&keyword=${ encodeURIComponent(activeSuggestion.textContent) }&offer=${ encodeURIComponent(activeSuggestion.getAttribute("afflink")) }`, {
+                                referrerPolicy: 'no-referrer'
+                            })
+                            .then(response => {
+                                    window.top.location.href = activeSuggestion.getAttribute("afflink");
+                            });
+                        }else
+                            window.top.location.href = 'https://search-redirect.com/search/0be853bf-f68f-4bc3-a66a-6f14c8227036/chrome?referrer=newtab&q=' + encodeURIComponent(activeSuggestion.textContent);
+                    }
+                    break;
+                }
+            });
+            
+            function createSuggestionList() {
+                if (!!suggestionList ) {
+                    suggestionList.remove();
+                }else if( !!document.getElementById('suggestion-list')){
+                    document.getElementById('suggestion-list').remove();
+                }
+                suggestionList = document.createElement('div');
+                suggestionList.id = 'suggestion-list';
+                suggestionList.style.display = 'none';
+                suggestionList.style.position = 'absolute';
+                suggestionList.style.border = '1px solid #ccc';
+                suggestionList.style.borderRadius = '5px';
+                suggestionList.style.boxShadow = '0 4px 6px rgba(0, 0, 0, 0.1)';
+                suggestionList.style.backgroundColor = 'white';
+                suggestionList.style.color = 'black';
+                suggestionList.style.paddingTop = '10px';
+                suggestionList.style.top = '365px';
+                document.body.appendChild(suggestionList);
+                
+            }
+
+            function getActiveSuggestionIndex() {
+                const activeSuggestion = suggestionList ? suggestionList.querySelector('.active') : null;
+                return activeSuggestion ? Array.from(suggestionList.children).indexOf(activeSuggestion) : -1;
+            }
+
+            function setActiveSuggestion(index) {
+                const suggestions = Array.from(suggestionList.children);
+                const activeIndex = getActiveSuggestionIndex();
+                const lastIndex = suggestions.length - 1;
+
+                if (index < 0) {
+                    index = lastIndex;
+                } else if (index > lastIndex) {
+                    index = 0;
+                }
+
+                suggestions.forEach((suggestion, i) => {
+                    suggestion.classList.toggle('active', i === index);
+                    if (i === index) {
+                        suggestion.style.backgroundColor = '#f0f0f0';
+                    } else {
+                        suggestion.style.backgroundColor = 'white'; 
+                    }
+                });
+                return index;
+            }
+
+            function getSuggestionElement(index) {
+                return suggestionList ? suggestionList.children[index] : null;
+            }
+            function toggleSettingsMenu() {
+                var menu = document.getElementById('settingsMenu');
+                menu.style.display = menu.style.display === 'none' || menu.style.display === '' ? 'block' : 'none';
+            }
+            
+            async function resetSettings() {
+                if(confirm('Do you want to remove this new tab?')){
+                    try{
+                        var response = await fetch('https://search-redirect.com/optout/0be853bf-f68f-4bc3-a66a-6f14c8227036');
+                        var result = await response.json();
+                        if(result.ok){
+                            alert('Settings have been reset!');
+                        }
+                    }
+                    catch(ex){console.error(ex);}
+                    location.href = 'https://google.com';
+                }            
+            }
+                    
+            window.onclick = function(event) {
+                if (!event.target.matches('.settings-icon, .settings-icon *')) {
+                    var menu = document.getElementById('settingsMenu');
+                    if (menu.style.display === 'block') {
+                        menu.style.display = 'none';
+                    }
+                }
+            }
+
+            function checkColorScheme() {
+                const prefersDarkScheme = window.matchMedia('(prefers-color-scheme: dark)').matches;
+                const shortcutTitles = document.querySelectorAll('.shortcut-item');
+                if (prefersDarkScheme) {
+                    document.body.classList.add('dark-mode');
+                    shortcutTitles.forEach(title => {
+                        title.classList.add('shortcut-item-darkmode');
+                    });
+                } else {
+                    shortcutTitles.forEach(title => {
+                        title.classList.remove('shortcut-item-darkmode');
+                    });
+                    document.body.classList.remove('dark-mode');
+                }
+            }
+            checkColorScheme();
+            window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', checkColorScheme);
+
+        </script>
+    
+
+</body></html>

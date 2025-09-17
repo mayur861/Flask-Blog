@@ -1,0 +1,21 @@
+{
+  "parms":
+  {
+    "local_server": "True",
+    "local_url": "mysql+pymysql://root:@localhost/codingthunder",
+    "prod_url" : "mysql+pymysql://root:@localhost/codingthunder",
+    "fb_url": "https://facebook.com/codingthunder",
+    "tw_url": "https://tw.com/codingthunder",
+    "gh_url" : "https://gh.com/codingthunder",
+    "blog_name" : " Reliance Blog",
+    "tag_line" : "this is for reliance user",
+    "gmail-user": "mayurbirla907@gmail.com",
+    "pass-user": "vpluokgjasuewrhs",
+    "about-text": "My name is mayur birla bakawan and currently pursuing btech at ips academy indore in cse specialization aiml",
+    "no_of_post": 2,
+    "login_img" : "login.svg",
+    "admin_user": "mayur",
+    "admin_password": "subscribe"
+  }
+
+}

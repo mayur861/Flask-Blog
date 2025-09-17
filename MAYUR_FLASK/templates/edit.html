@@ -1,0 +1,49 @@
+{% extends "layout.html" %}
+
+{% block body %}
+
+<!-- Page Header-->
+<header class="masthead" style="background-image: url('{{ url_for('static', filename='assets/img/home-bg.jpg') }}')">
+    <div class="container position-relative px-4 px-lg-5">
+        <div class="row gx-4 gx-lg-5 justify-content-center">
+            <div class="col-md-10 col-lg-8 col-xl-7">
+                <div class="site-heading">
+                    <h1>{{ parms['blog_name'] }}</h1>
+                    <span class="subheading">{{ parms['tag_line'] }}</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+
+<h1>Add / Edit Post</h1>
+
+<!-- Main Content-->
+<form id="edit-form" action="/edit.html/{{ post.sno }}" method="post">
+    <div class="form-floating mb-3">
+        <input class="form-control" name="title" id="title" type="text" value="{{ post.title or '' }}" required />
+        <label for="title">Title</label>
+    </div>
+    <div class="form-floating mb-3">
+        <input class="form-control" name="subtitle" id="subtitle" type="text" value="{{ post.subtitle or '' }}" required />
+        <label for="subtitle">Subtitle</label>
+    </div>
+    <div class="form-floating mb-3">
+        <input class="form-control" name="slug" id="slug" type="text" value="{{ post.slug or '' }}" required />
+        <label for="slug">Slug</label>
+    </div>
+    <div class="form-floating mb-3">
+        <textarea class="form-control" name="content" id="content" style="height: 12rem" required>{{ post.content or '' }}</textarea>
+        <label for="content">Content</label>
+    </div>
+    <button class="btn btn-primary text-uppercase" type="submit">Save</button>
+</form>
+
+<hr class="my-4" />
+
+<!-- Bootstrap core JS-->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+<!-- Core theme JS-->
+<script src="{{ url_for('static', filename='js/scripts.js') }}"></script>
+
+{% endblock %}
